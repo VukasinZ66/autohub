@@ -1,0 +1,77 @@
+﻿.login-page {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffffff;
+}
+
+/* KONTEJNER */
+.login-container {
+    background: white; /* nežna crvena */
+    padding: 40px;
+    border-radius: 16px;
+    width: 350px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.12);
+}
+
+    /* NASLOV */
+    .login-container h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #1e1e1e; /* tamnija nežna crvena */
+    }
+
+    /* INPUTI */
+    .login-container input {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ff3c00;
+        margin-top: 5px;
+        margin-bottom: 15px;
+        background: #ffffff;
+        color: #333;
+    }
+
+        .login-container input:focus {
+            outline: 2px solid #e57373;
+        }
+
+/* DUGMAD */
+.comment-btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background: #e57373;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+    .comment-btn:hover {
+        background: #ff3c00;
+        transform: scale(1.03);
+    }
+
+/* REGISTER BUTTON */
+.register-btn {
+    margin-top: 10px;
+    background: transparent;
+    color: #c0392b;
+    border: 1px solid #e57373;
+}
+
+    .register-btn:hover {
+        background: #ff3c00;
+        color: white;
+    }
+
+/* ERROR */
+.error-msg {
+    color: #ff3c00;
+    text-align: center;
+    margin-top: 10px;
+}

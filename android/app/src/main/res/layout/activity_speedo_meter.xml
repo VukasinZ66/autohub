@@ -1,0 +1,214 @@
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dark_blue">
+
+    <!-- MAP -->
+    <FrameLayout
+        android:id="@+id/map_container"
+        android:layout_width="0dp"
+        android:layout_height="200dp"
+        android:layout_margin="12dp"
+        android:background="@drawable/map_round_background"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toBottomOf="@id/map_container"
+        app:layout_constraintBottom_toTopOf="@id/bottom_navigationSpeedId"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+
+            <!-- STATISTICS -->
+            <LinearLayout
+                android:id="@+id/statsLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_margin="10dp">
+
+                <!-- SPEEDOMETER -->
+
+
+                <com.example.myapplication.view.speedometer.SpeedoMeterCustomView
+                    android:id="@+id/speedometer2"
+                    android:layout_width="300dp"
+                    android:layout_height="260dp"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="16dp"/>
+                <FrameLayout
+                    android:layout_width="80dp"
+                    android:layout_height="70dp"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="0dp"
+                    android:background="@drawable/glass_box">
+
+                    <!-- VREDNOST (glavna) -->
+                    <TextView
+                        android:id="@+id/currentSpeedBoxId2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textSize="20dp"
+                        android:textStyle="bold"
+                        android:layout_gravity="center"/>
+
+
+                    <!-- IKONICA -->
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/outline_current_speed_24"
+                        android:layout_gravity="top|start"
+                        android:layout_margin="8dp"/>
+
+                </FrameLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:layout_marginTop="0dp">
+                    <Button
+                        android:id="@+id/startId2"
+                        android:layout_width="130dp"
+                        android:layout_height="60dp"
+                        android:background="@drawable/start_button"
+                        android:text="START"
+                        android:textColor="@android:color/white"
+                        android:textStyle="bold"/>
+
+                    <Button
+                        android:id="@+id/saveRouteId2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="60dp"
+                        android:text="Save route"
+                        android:layout_marginHorizontal="10dp"/>
+
+                    <Button
+                        android:id="@+id/stopId2"
+                        android:layout_width="130dp"
+                        android:layout_height="60dp"
+                        android:background="@drawable/stop_button"
+                        android:text="STOP"
+                        android:textColor="@android:color/white"
+                        android:textStyle="bold"/>
+
+                </LinearLayout>
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="90dp"
+                    android:padding="16dp"
+                    android:background="@drawable/glass_box">
+
+                    <TextView
+                        android:id="@+id/maxSpeedBoxId2"
+                        style="@style/SpeedStatBox"
+                        android:layout_width="match_parent"
+                        android:text="MAX SPEED\n0"
+                        android:padding="16dp"
+                        android:textSize="18sp"/>
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/outline_max_speed_bolt_24"
+                        android:layout_gravity="top|start"/>
+                </FrameLayout>
+
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="90dp"
+                    android:padding="16dp"
+                    android:background="@drawable/glass_box">
+
+                    <TextView
+                        android:id="@+id/averageSpeedBox2"
+                        style="@style/SpeedStatBox"
+                        android:layout_width="match_parent"
+                        android:text="AVERAGE SPEED\n0"
+                        android:padding="16dp"
+                        android:textSize="18sp"
+                        android:layout_marginTop="8dp"/>
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/outline_average_speed_24"
+                        android:layout_gravity="top|start"/>
+                </FrameLayout>
+
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="90dp"
+                    android:padding="16dp"
+                    android:background="@drawable/glass_box">
+
+                    <TextView
+                        android:id="@+id/timeBox2"
+                        style="@style/SpeedStatBox"
+                        android:layout_width="match_parent"
+                        android:text="TIME\n0s"
+                        android:padding="16dp"
+                        android:textSize="18sp"
+                        android:layout_marginTop="8dp"/>
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/outline_time_24"
+                        android:layout_gravity="top|start"/>
+                </FrameLayout>
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="90dp"
+                    android:padding="16dp"
+                    android:background="@drawable/glass_box">
+
+                    <!-- TEKST -->
+                    <TextView
+                        android:id="@+id/distanceBox2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Distance"
+                        android:textSize="18sp"
+                        android:layout_gravity="center"/>
+
+                    <!-- IKONICA gore desno -->
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/outline_conversion_path_24"
+                        android:layout_gravity="top|start"/>
+                </FrameLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- FIXED BOTTOM NAV -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_navigationSpeedId"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:menu="@menu/bottom_navigation_menu"
+        android:background="@color/dark_blue"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

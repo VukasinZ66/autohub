@@ -1,0 +1,182 @@
+﻿@using Microsoft.AspNetCore.Http
+@model AutoHub.ViewModel.MyProfilePageViewModel
+
+<link rel="stylesheet" href="~/css/myProfile-page.css" />
+
+
+<div class="profile-card">
+
+
+    <div class="profile-header">
+
+        <div class="profile-image">
+            <img src="@(string.IsNullOrEmpty(Model.User.ImagePath) ? "/images/default-image.png" : Model.User.ImagePath)" />
+        </div>
+
+        <div class="profile-info">
+            <h2>@Model.User.UserNickName</h2>
+            <p>@Model.User.UserName @Model.User.UserLastName</p>
+            <p>@Model.carModelBrandName</p>
+        </div>
+
+    </div>
+
+</div>
+
+@if (Context.Session.GetInt32("userId") == Model.User.UserId)
+{
+<div class="car-section">
+
+    <h3>Dodaj automobil</h3>
+
+    <form class="car-form" asp-controller="MyProfile" asp-action="AddCar" method="post">
+        <input type="hidden" name="userId" value="@Model.User.UserId" />
+        <div class="form-row">
+
+            <div class="select-group">
+                <label>Marka</label>
+
+                <select id="brandSelect" name="carBrand">
+                    <option value="">-- Izaberi marku --</option>
+
+                    @foreach (var b in Model.CarBrands)
+                    {
+                        <option value="@b.IdBrand">@b.BrandName</option>
+                    }
+
+                </select>
+            </div>
+
+
+            <div class="select-group">
+
+                <label>Model</label>
+
+                <select id="modelSelect" name="carModel">
+
+                    <option value="">-- Izaberi model --</option>
+
+                    @foreach (var m in Model.CarModels)
+                    {
+                        <option value="@m.IdMark" data-brand="@m.IdBrand">
+                            @m.NameModel
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <button type="submit" class="primary-btn">
+            Add Car
+        </button>
+
+    </form>
+
+    <form asp-controller="MyProfile" asp-action="RemoveCar" method="post">
+        <button type="submit" class="primary-btn">Remove car</button>
+    </form>
+
+</div>
+}
+
+
+<div class="mods-section">
+
+    <h3>Modifikacije</h3>
+
+    <div>
+        <form class=" mods-columns" asp-controller="MyProfile" asp-action="SaveModifications" method="post">
+            <input type="hidden" name="userId" value="@Model.User.UserId" />
+
+            @foreach (var mod in Model.Modifications)
+            {
+                <label class="mod-item">
+
+                    <input type="checkbox" name="mods" value="@mod.Id" @((bool)mod.IsSelected ? "checked" : "") />
+
+                    <span>@mod.ModName</span>
+
+                </label>
+            }
+            @if (Context.Session.GetInt32("userId") == Model.User.UserId)
+                {
+                    <button type="submit" class="primary-btn">Save modifications</button>
+                }
+        </form>
+    </div>
+
+</div>
+
+@if (Context.Session.GetInt32("userId") == Model.User.UserId)
+{
+
+    <div class="upload-section">
+
+        <h3>Upload slike auta</h3>
+
+        <form asp-controller="MyProfile" asp-action="SaveImageOfCarsForUser" method="post" enctype="multipart/form-data">
+
+            <input asp-for="carImagesViewModel.Images" type="file" multiple />
+            <input type="hidden" name="userId" value="@Model.User.UserId" />
+            <button type="submit" class="primary-btn">Upload</button>
+
+        </form>
+
+    </div>
+}
+
+<div class="gallery-section">
+
+    <h3>Galerija</h3>
+
+    <div class="car-gallery">
+
+        @foreach (var img in Model.carImageViewModel)
+        {
+            <img src="@img.ImagePath" class="car-photo" />
+        }
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+        document.getElementById("brandSelect").addEventListener("change", function () {
+
+        var selectedBrand = this.value;
+        var modelSelect = document.getElementById("modelSelect");
+        var options = modelSelect.querySelectorAll("option");
+
+        options.forEach(function(option) {
+
+        if (option.value === "") {
+        option.style.display = "block";
+        return;
+        }
+
+        if (selectedBrand === "") {
+        option.style.display = "none";
+        }
+        else if (option.getAttribute("data-brand") === selectedBrand) {
+        option.style.display = "block";
+        }
+        else {
+        option.style.display = "none";
+        }
+
+        });
+
+        modelSelect.value = "";
+
+        });
+
+    </script>
+
+}

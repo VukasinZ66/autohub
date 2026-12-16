@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_Myprofile"
+        android:title="My profile"
+        android:icon="@drawable/outline_account_box_24"
+    />
+    <item
+        android:id="@+id/nav_Speed"
+        android:title="Speedometer"
+        android:icon="@drawable/baseline_speed_24"
+        />
+    <item
+        android:id="@+id/nav_Comments"
+        android:title="Comments"
+        android:icon="@drawable/outline_chat_24"
+        />
+    <item
+        android:id="@+id/nav_maps"
+        android:title="Locations"
+        android:icon="@drawable/outline_map_24"
+        />
+</menu>

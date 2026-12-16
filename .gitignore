@@ -1,0 +1,27 @@
+# .NET / Visual Studio
+.vs/
+bin/
+obj/
+*.user
+*.suo
+
+# User uploads
+web/wwwroot/car-images/*
+!web/wwwroot/car-images/.gitkeep
+web/wwwroot/images/*
+!web/wwwroot/images/default-image.png
+
+# Android / Gradle
+.gradle/
+.idea/
+*.iml
+local.properties
+android/build/
+android/app/build/
+*.apk
+*.aab
+*.jks
+*.keystore
+
+.DS_Store
+Thumbs.db

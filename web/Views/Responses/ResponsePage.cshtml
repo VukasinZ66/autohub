@@ -1,0 +1,73 @@
+﻿@model AutoHub.ViewModel.ResponsePageViewModel
+
+<link rel="stylesheet" href="~/css/response-page.css" asp-append-version="true" />
+<div class="rp container">
+
+    <!-- GLAVNA PORUKAAAAAAAAAAAAA -->
+    <div class="rp-card rp-main">
+        <div class="rp-header">
+            <div class="rp-avatar">
+                <img class="comment-avatar"
+                     src="@(string.IsNullOrEmpty(Model.Message?.User?.ImagePath) ? "/images/default-image.png" : Model.Message.User.ImagePath)"
+                     alt="Profile picture" />
+            </div>
+
+            <div class="rp-meta">
+                <div class="rp-sub">Main comment</div>
+            </div>
+        </div>
+
+
+        <div class="rp-body">
+            <p class="rp-text">
+                @(Model.Message?.MessageText ?? "Poruka ne postoji.")
+            </p>
+        </div>
+    </div>
+
+    <!-- ODGOVORIIIIIIIIIIII -->
+    <div class="rp-section">
+        <div class="rp-section-title">
+            <span>Responses</span>
+            <span class="rp-count">@(Model.ResponseViewModels?.Count ?? 0)</span>
+        </div>
+
+        @if (Model.ResponseViewModels == null || !Model.ResponseViewModels.Any())
+        {
+            <div class="rp-empty">
+                No responses
+            </div>
+        }
+        else
+        {
+            foreach (var response in Model.ResponseViewModels)
+            {
+                <div class="rp-card rp-response">
+                    <div class="rp-header">
+                        <div class="rp-avatar">
+                            <img class="comment-avatar"
+                                 src="@(string.IsNullOrEmpty(response.user?.ImagePath) ? "/images/default-image.png" : response.user.ImagePath)"
+                                 alt="Profile picture" />
+                        </div>
+
+                        <div class="rp-meta">
+                            <div class="rp-username">
+                                @(response?.user?.UserNickName ?? "Nepoznat korisnik")
+                            </div>
+                            <div class="rp-sub">
+                                Odgovor
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rp-body">
+                        <p class="rp-text">
+                            @(response?.textResponse ?? "")
+                        </p>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+
+</div>

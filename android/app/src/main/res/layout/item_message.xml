@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="6dp"
+    android:padding="10dp"
+    android:background="@drawable/glass_box">
+
+    <!-- USER AVATAR -->
+    <ImageView
+        android:id="@+id/myImageView"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/defaultavatarrjpg"
+        android:background="@drawable/avatar_circle"
+        android:clipToOutline="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <!-- USERNAME -->
+    <TextView
+        android:id="@+id/userNameTextView"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="UserName"
+        android:textColor="@android:color/white"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        android:layout_marginStart="10dp"
+        app:layout_constraintStart_toEndOf="@id/myImageView"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/myImageView"/>
+
+    <!-- COMMENT TEXT -->
+    <TextView
+        android:id="@+id/commentTextView"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Comment text goes here..."
+        android:textColor="#E0E0E0"
+        android:textSize="14sp"
+        android:layout_marginTop="4dp"
+        app:layout_constraintStart_toStartOf="@id/userNameTextView"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/userNameTextView"/>
+
+    <!-- RESPONSES BUTTON -->
+    <Button
+        android:id="@+id/ResponsesId"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Responses"
+        android:textSize="12sp"
+        android:textColor="@android:color/white"
+        android:background="@drawable/start_button"
+        android:layout_marginTop="6dp"
+        app:layout_constraintStart_toStartOf="@id/userNameTextView"
+        app:layout_constraintTop_toBottomOf="@id/commentTextView"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

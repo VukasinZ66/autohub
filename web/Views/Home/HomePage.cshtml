@@ -1,0 +1,143 @@
+﻿@using Microsoft.AspNetCore.Http
+@model AutoHub.ViewModel.HomePageViewModel
+<link rel="stylesheet" href="~/css/home-page.css" asp-append-version="true" />
+<div class="screen-divider"></div>
+
+<div class="locations-list">
+    
+    @for (int i = 0; i < Model.MeetUpLocationsList.Count; i++)
+    {
+        var l = Model.MeetUpLocationsList[i];
+        <div class="location-item">
+            <b>@l.city</b>
+            <div class="location-desc">@l.description</div>
+            <div class="location-date">@l.date</div>
+            <p>@l.longitude</p>
+            <div class="mini-map" id="loc-map-@i"></div>
+        </div>
+    }
+</div>
+
+<div class="comments-list">
+    <form asp-controller="Home" asp-action="HomePage" method="get">       
+        <select name="messageTypeId">
+            <option value="0">Everything</option>
+            @foreach(var v in Model.CreateMessageViewModel.messageTypes)
+                {
+                    <option value="@v.IdMessageType">@v.MessageTypeName</option>
+                }
+        </select>
+        <button class="comment-btn" type="submit">Filter</button>
+    </form>
+
+
+    @foreach (var c in Model.Comments)
+    {
+
+        <div class="comment-item">
+            <div class="comment-header">
+                <img class="comment-avatar"
+                     src="@(string.IsNullOrEmpty(c.User.ImagePath) ? "/images/default-image.png" : c.User.ImagePath)"
+                     alt="Profile picture" />
+                <a asp-controller="Home"
+                       asp-action="RedirectToSelectedUserProfile"
+                       asp-route-id="@c.User.UserId"
+                       class="comment-user">
+                    @c.User.UserNickName
+                </a>
+            </div>
+
+            <div class="comment-body">@c.MessageText</div>
+
+            <form asp-controller="Home" asp-action="PostResponse" method="post">
+                <input type="hidden" name="idMessage" value="@c.IdMessage" />
+                <input class="comment-response-input" type="text" name="textResponse" placeholder="Post response" required />
+                <button class="comment-btn" style="width:200px;height:40px">Add Response</button>
+            </form>
+            <form asp-controller="Responses" asp-action="ResponsePage">
+                <input type="hidden" name="idMessage" value="@c.IdMessage" />
+                <button class="comment-btn" type="submit">Responses</button>
+            </form>
+        </div>
+    }
+</div>
+
+<form asp-controller="Home" asp-action="PostComment" method="post" class="comment-bar">
+    <input type="text" name="messageText" class="comment-input" placeholder="Post comment..." required />
+
+    <div class="divider"></div>
+
+    <select class="comment-select" name="messageTypeId">
+        @foreach (var m in Model.CreateMessageViewModel.messageTypes)
+        {
+            <option value="@m.IdMessageType">@m.MessageTypeName</option>
+        }
+    </select>
+
+    <button class="comment-btn">Add Comment</button>
+</form>
+
+<form id="meetupForm" asp-controller="Location" asp-action="postMeetUpLocation" method="post" class="location-bar">
+    <div id="mapCreate"></div>
+
+    <input type="hidden" id="latitude" name="latitude" />
+    <input type="hidden" id="longitude" name="longitude" />
+
+    <input type="text" name="description" placeholder="Description" required />
+    <input type="text" name="city" placeholder="City" required />
+    <input type="datetime-local" name="date" required />
+
+    <button class="comment-btn">Save location</button>
+</form>
+
+<!-- ------------- LEAFLET --------- -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+    const locations = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.MeetUpLocationsList));
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+        //  CREATE MAPA 
+        const mapCreate = L.map('mapCreate').setView([44.7866, 20.4489], 12);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(mapCreate);
+
+        let marker = null;
+
+        mapCreate.on('click', e => {
+                document.getElementById('latitude').value  = e.latlng.lat.toFixed(6).replace('.', ',');
+                document.getElementById('longitude').value = e.latlng.lng.toFixed(6).replace('.', ',');
+
+            if (marker) marker.setLatLng(e.latlng);
+            else marker = L.marker(e.latlng).addTo(mapCreate);
+        });
+
+        document.getElementById('meetupForm').addEventListener('submit', e => {
+            if (!latitude.value || !longitude.value) {
+                e.preventDefault();
+                alert("Klikni na mapu da izabereš lokaciju");
+            }
+        });
+
+        // ------ MINI MAPEEE -----
+        locations.forEach((l, i) => {
+            const lat = l.latitude ?? l.Latitude;
+            const lng = l.longitude ?? l.Longitude;
+            if (!lat || !lng) return;
+
+            const id = `loc-map-${i}`;
+            const mini = L.map(id, {
+                zoomControl:false,
+                scrollWheelZoom:false,
+                dragging:false,
+                attributionControl:false
+            }).setView([lat, lng], 13);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(mini);
+            L.marker([lat, lng]).addTo(mini);
+        });
+    });
+</script>
